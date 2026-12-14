@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltbound Chart — Turn-Based Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true">SC</div>
+      <div>
+        <h1>SALTBOUND CHART</h1>
+        <p id="mission-line">Mission 1 · The Drowned Causeway</p>
+      </div>
+    </div>
+    <div id="tide-banner" title="The tide clock">
+      <span id="tide-icon">≈</span>
+      <div><strong id="tide-title">TIDE FALLS IN 2</strong><small id="tide-note">Blue shallows will dry out</small></div>
+    </div>
+    <div id="top-actions">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="story">Story</option>
+          <option value="standard" selected>Standard</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <button id="sound-btn" type="button">Sound: On</button>
+      <button id="help-btn" type="button">How to play</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="turn-order-wrap" aria-label="Turn order">
+    <span id="turn-order-label">TURN ORDER</span>
+    <div id="turn-order"></div>
+    <span id="round-label">ROUND 1</span>
+  </section>
+
+  <main id="layout">
+    <section id="board-panel">
+      <div id="objective-bar">
+        <span id="objective-text">Objective: defeat every drowned foe</span>
+        <span id="enemy-count"></span>
+      </div>
+      <div id="board" role="grid" aria-label="Battle grid, 12 by 9"></div>
+      <div id="board-legend">
+        <span><i class="sw move"></i>Move</span>
+        <span><i class="sw attack"></i>Attack range</span>
+        <span><i class="sw path"></i>Path</span>
+        <span><i class="sw forest"></i>Forest cover</span>
+        <span><i class="sw hill"></i>Hill +range</span>
+        <span><i class="sw water"></i>Shallows / tide</span>
+        <span><i class="sw shrine"></i>Shrine heals</span>
+      </div>
+    </section>
+
+    <aside id="side-panel">
+      <section id="unit-card" class="card">
+        <div id="unit-head">
+          <div id="unit-portrait">?</div>
+          <div>
+            <h2 id="unit-name">Select a warden</h2>
+            <p id="unit-class">Click a blue unit, or press Tab</p>
+          </div>
+          <div id="unit-hp"></div>
+        </div>
+        <div id="unit-stats"></div>
+        <p id="unit-status"></p>
+        <div id="action-row">
+          <button id="attack-btn" type="button">Attack</button>
+          <button id="ability-btn" type="button">Ability</button>
+          <button id="wait-btn" type="button">Wait</button>
+          <button id="undo-btn" type="button">Undo move</button>
+        </div>
+        <p id="hint-line">Blue tiles are reachable. Red tiles are in weapon range.</p>
+      </section>
+
+      <section id="forecast-card" class="card">
+        <h3>COMBAT FORECAST</h3>
+        <div id="forecast-body">Hover or click an enemy in range to preview damage, hit chance and counterattack before you commit.</div>
+      </section>
+
+      <section id="campaign-card" class="card">
+        <h3>CAMPAIGN</h3>
+        <div id="campaign-map"></div>
+      </section>
+
+      <section id="log-card" class="card">
+        <h3>BATTLE LOG</h3>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footer-bar">
+    <span>Mouse: select · move · target</span>
+    <span>Keys: Tab next warden · Arrows cursor · Enter confirm · A attack · Q ability · Space wait · Esc cancel</span>
+    <button id="end-turn-btn" type="button">End hero phase ▸</button>
+  </footer>
+</div>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <p id="overlay-kicker">SALTBOUND CHART</p>
+    <h2 id="overlay-title"></h2>
+    <div id="overlay-body"></div>
+    <div id="overlay-actions"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
